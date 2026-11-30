@@ -36,3 +36,8 @@ shop/*_backup.php
 # Локальные изображения для импорта
 api/imports/images/*
 !api/imports/images/.gitkeep
+
+shop/index_backup_before_video_fix.php
+
+
+schema_mysql_before_videos.sql
