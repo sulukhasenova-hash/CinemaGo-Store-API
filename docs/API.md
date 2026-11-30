@@ -1,6 +1,6 @@
-# Контракт CinemaGo Data API
+﻿# Контракт CinemaGo Data API
 
-Базовый адрес: `http://127.0.0.1:8081/v1/`
+Базовый адрес: `http://127.0.0.1:8000/v1/`
 
 Все маршруты, кроме отсутствующих ресурсов, требуют заголовок:
 `Authorization: Bearer <API_TOKEN>`
@@ -10,7 +10,7 @@
 
 | Метод и путь | Параметры | Назначение |
 |---|---|---|
-| GET `/health.php` | — | Проверка API и SQLite |
+| GET `/health.php` | — | Проверка API и MySQL |
 | POST `/auth.php` | JSON: `login`, `password` | Проверка пароля и безопасный профиль |
 | GET `/products.php` | необязательный `id` | Каталог, цены, остатки, категория |
 | GET `/categories.php` | — | 8 категорий и 24 подкатегории |
@@ -23,7 +23,7 @@
 
 ## Пример запроса
 ```bash
-curl -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:8081/v1/products.php
+curl -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:8000/v1/products.php
 ```
 
 ## Пример POST события
@@ -48,7 +48,7 @@ curl -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:8081/v1/products.php
 - `500` — внутренняя ошибка.
 - `503` — сервис или база недоступны.
 
-## Таблицы и матрицы
+## Таблицы матриц
 
 | Матрица | Таблица |
 |---|---|
@@ -57,5 +57,6 @@ curl -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:8081/v1/products.php
 | группа × категория | `group_categories` |
 | товар × предпочтение | `product_preferences` |
 | товар × товар | `product_similarity` |
+| изображения товаров | `product_images` |
 
-SQLite используется только API. Магазин получает данные через cURL/HTTP и не содержит PDO/SQL. Балл рекомендации вычисляется на стороне магазина: индивидуальные веса × признаки товара + вклад группы + категория + небольшой сигнал истории. При равных баллах сортировка стабильна по ID товара.
+База данных проекта — MySQL. Магазин получает данные через HTTP API и не подключается к базе напрямую.
