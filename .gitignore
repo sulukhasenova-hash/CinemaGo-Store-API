@@ -13,12 +13,17 @@ shop/config.php
 *.bak
 *.zip
 api/storage/
+backup_before_images.sql
 
 # Временные файлы
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
+api-image-*.webp
+test-image*.webp
+check-blob.php
+check-image.php
 
 # PHP и IDE
 vendor/
@@ -27,3 +32,7 @@ vendor/
 
 # Резервные копии PHP
 shop/*_backup.php
+
+# Локальные изображения для импорта
+api/imports/images/*
+!api/imports/images/.gitkeep
